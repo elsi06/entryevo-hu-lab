@@ -1,0 +1,34 @@
+#!/bin/busybox.nosuid sh
+export PATH=/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin
+BB=/bin/busybox.nosuid
+$BB mount -t proc proc /proc || exit 1
+$BB mount -t sysfs sysfs /sys || exit 1
+$BB mount -t devtmpfs devtmpfs /dev || exit 1
+$BB mkdir -p /dev/pts /run /tmp /var/volatile
+$BB mount -t devpts devpts /dev/pts
+$BB mount -t tmpfs tmpfs /run
+$BB mount -t tmpfs tmpfs /tmp
+$BB mount -t tmpfs tmpfs /var/volatile
+$BB hostname hu-lab
+echo 'HU laboratory: original EntryEvo userspace on a replacement kernel'
+$BB cat /etc/issue.net
+$BB uname -a
+if $BB grep -q 'hu.smoke=1' /proc/cmdline; then
+    /bin/bash --noprofile --norc -c '
+        test -r /proc/cpuinfo && test -c /dev/console &&
+        /bin/busybox.nosuid uname -m &&
+        /bin/bash --version &&
+        /bin/busybox.nosuid grep -q "Alpine EntryEvo" /etc/issue.net &&
+        printf "HU_%s\n" "BOOT_VERIFIED"
+    '
+    result=$?
+    echo "HU_SMOKE_EXIT=$result"
+    $BB sync
+    $BB poweroff -f
+fi
+echo 'Shell ready. Changes are in RAM only. Exit the shell to shut down.'
+export PS1='hu-lab:\w# '
+/bin/bash --noprofile --norc -i
+$BB sync
+$BB poweroff -f
+while :; do $BB sleep 3600; done
