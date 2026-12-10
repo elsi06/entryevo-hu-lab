@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> **This repository is archived.** Its code is included unchanged in [entryevo-shell-lab](https://github.com/elsi06/entryevo-shell-lab), which also adds the MINI F56 ECU experiments, a synthetic gateway, diagnostics and tests. Please use that repository instead.
+
 # EntryEvo HU Lab
 
 Build and boot the ARM32 base shell from an owner-supplied EntryEvo Sample Distro firmware file in an isolated QEMU guest. This project contains an extractor and boot helper, not BMW firmware or a ready-made system image. It does not provide the graphical iDrive interface, Android Auto, or the original ZGW firmware.
